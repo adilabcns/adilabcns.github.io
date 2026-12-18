@@ -34,7 +34,7 @@ const patch = (parent, el, old, node) => {
 
 let TOPICS;
 const CANCEL = 'cancel';
-const INK = '#2E2C28', PAPER = '#FAF8F3', RUST = '#C65A3A', SEPIA = '#8E7764';
+const INK = '#2E2C28', PAPER = '#FCFCFF', RUST = '#C65A3A', SEPIA = '#8E7764';
 const Z = 1.4;
 const DEC0 = { pan: 0, ck1: 0, ck2: 0, ck3: 0, ck4: 0, wS: 0, wH: 0, wT: 0, tS: 0, tA: 0, tT: 0, hS: 0, hN: 0, hT: 0, gT: 0, xl: 0 };  // bench decision panel + gear set aside + crossed legs
 const SC = {
@@ -372,7 +372,7 @@ class Landscape {
     }
     const ap = p.apH ? [r.hAw[0] + this.off.R[0], r.hAw[1] + this.off.R[1]] : [p.apX, p.apY];
     kids.push(this.sprite('apple', ap[0], ap[1], 24, 24, 0, p.oR));
-    if (p.dQ > 0.01) kids.push(h('text', { x: p.fx + 16, y: p.fy - 106 - p.sit * 8, fontFamily: 'Caveat, cursive', fontSize: 34, fill: '#4A4740', opacity: p.dQ }, '?'));
+    if (p.dQ > 0.01) kids.push(h('text', { x: p.fx + 16, y: p.fy - 106 - p.sit * 8, fontFamily: "'Instrument Sans', Arial, sans-serif", fontSize: 30, fill: '#4A4740', opacity: p.dQ }, '?'));
     return h('svg', { viewBox: `0 ${L.y0} ${L.w} ${L.h}`, onPointerMove: this.onPM, onPointerLeave: this.onPL, role: 'img', 'aria-label': 'Hand-drawn landscape: a stick figure at the centre of four research scenes', style: { width: '100%', height: 'auto', display: 'block', overflow: 'visible', touchAction: 'manipulation' } },
       // fixed 3-child order: the positional patcher never swaps the tap rects mid-tap, and the art (figure, apple) can't swallow a tap
       h('rect', { x: 0, y: L.y0, width: L.w, height: L.h, fill: 'transparent', onClick: () => this.closeCard() }),
@@ -391,7 +391,7 @@ class Landscape {
     ['what', 'where', 'when', 'how'].forEach((w, i) => {
       const y = oy + 18 + i * 23;
       list.push(h('rect', Object.assign({ x: ox, y: y - 12, width: 13, height: 13, rx: 2 }, ink, { strokeWidth: 1.4 })));
-      list.push(h('text', { x: ox + 21, y: y + 1, fontFamily: 'Caveat, cursive', fontSize: 23, fill: SEPIA }, w));
+      list.push(h('text', { x: ox + 21, y: y + 1, fontFamily: "'Instrument Sans', Arial, sans-serif", fontSize: 20, fill: SEPIA }, w));
       list.push(h('g', { transform: `translate(${ox + 1.5} ${y - 8}) scale(1.3) translate(${-ox - 1.5} ${-y + 8})` }, tick(ox + 1.5, y - 8, p['ck' + (i + 1)])));
     });
     const STAND = [h('circle', { cx: 0, cy: -26, r: 4 }), L([[0, -22], [0, -10]]), L([[-4, 0], [0, -10], [4, 0]]), L([[-5, -13], [0, -19], [5, -13]])];
