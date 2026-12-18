@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url>
+<loc>/</loc>
+</url>
+<url>
+<loc>/contact/</loc>
+<lastmod>2026-12-16T15:25:04+05:30</lastmod>
+</url>
+<url>
+<loc>/decision-making/</loc>
+<lastmod>2026-12-16T15:25:04+05:30</lastmod>
+</url>
+<url>
+<loc>/gallery/</loc>
+<lastmod>2026-12-16T15:25:04+05:30</lastmod>
+</url>
+<url>
+<loc>/motor-control/</loc>
+<lastmod>2026-12-16T15:25:04+05:30</lastmod>
+</url>
+<url>
+<loc>/motor-learning/</loc>
+<lastmod>2026-12-16T15:25:04+05:30</lastmod>
+</url>
+<url>
+<loc>/neuroconsciousness/</loc>
+<lastmod>2026-12-16T15:25:04+05:30</lastmod>
+</url>
+<url>
+<loc>/news/</loc>
+<lastmod>2026-12-16T15:25:04+05:30</lastmod>
+</url>
+<url>
+<loc>/people/</loc>
+<lastmod>2026-12-16T15:25:04+05:30</lastmod>
+</url>
+<url>
+<loc>/publications/</loc>
+<lastmod>2026-12-16T15:25:04+05:30</lastmod>
+</url>
+<url>
+<loc>/research/</loc>
+<lastmod>2026-12-16T15:25:04+05:30</lastmod>
+</url>
+</urlset>
