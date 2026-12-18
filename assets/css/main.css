@@ -34,10 +34,10 @@ header.site { width: 100%; max-width: 1440px; margin: 0 auto; padding: 18px var(
 .brand img { height: 60px; width: auto; flex: none; mix-blend-mode: multiply; }  /* logo has a white background */
 [data-theme=dark] .brand img { mix-blend-mode: normal; background: #fff; padding: 3px; border-radius: 6px; }
 .brand span { display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
-.brand b { font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1; }
+.brand b { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1; }
 .brand small { font-family: var(--ui); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
 nav.main { flex: 1; display: flex; justify-content: center; gap: clamp(16px, 2.6vw, 48px); }
-nav.main a { border-bottom: 2px solid transparent; padding: 6px 4px; font-family: var(--ui); font-size: 15px; color: var(--ink); white-space: nowrap; }
+nav.main a { border-bottom: 2px solid transparent; padding: 6px 4px; font-family: var(--ui); font-weight: 600; font-size: 15px; color: var(--ink); white-space: nowrap; }
 nav.main a:hover { color: var(--rust); }
 nav.main a.on { border-bottom-color: var(--rust); }
 .search-btn { padding: 6px; display: flex; color: var(--ink); }
@@ -48,7 +48,7 @@ nav.main a.on { border-bottom-color: var(--rust); }
 /* narrow phones: the icon would push Menu onto a second line, so the toggle becomes a labelled row inside the open menu */
 .theme-row { display: none; }
 .menu-btn { display: none; background: none; border: 1px solid var(--warm-gray); padding: 10px 14px; min-height: 44px; cursor: pointer; font-family: var(--ui); font-size: 14px; color: var(--ink); }
-@media (max-width: 1059px) {
+@media (max-width: 1159px) {
   .hd { flex-wrap: wrap; }
   .search-btn { display: none; }
   .menu-btn { display: block; }
@@ -135,8 +135,8 @@ footer.site { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--g
 .tech-item .tech-fig { width: 100%; height: auto; aspect-ratio: 400 / 383; object-fit: contain; display: flex; margin-bottom: 16px; }
 img.tech-fig { border: 1px solid var(--line); }
 [data-theme=dark] img.tech-fig { filter: invert(0.9) hue-rotate(180deg); border-color: #DEDEDA; }  /* drawn in dark ink on transparent paper; the border is inverted too, #DEDEDA lands on --line */
-.tech-list { margin-top: 24px; margin-inline: calc(-1 * clamp(0px, 2.5vw, 32px)); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; }  /* a little wider than the text column (32 px each side at most) so the four graphics have more room */
-@media (max-width: 1000px) { .tech-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tech-list { margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 260px)); gap: 32px 28px; }  /* capped at 260 px so the graphics stay smaller than the text column, starting at its left edge */
+@media (max-width: 1000px) { .tech-list { grid-template-columns: repeat(2, minmax(0, 260px)); } }
 @media (max-width: 520px) { .tech-list { gap: 28px 18px; } .tech-item h3 { font-size: 20px; } .tech-item ul { font-size: 15px; } }  /* phones keep two columns: four stacked squares were two screens of scrolling */
 .tech-item { min-width: 0; }
 .tech-item h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(22px, 1.8vw, 26px); line-height: 1.1; }
