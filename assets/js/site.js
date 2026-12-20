@@ -6,6 +6,9 @@
         if (m) { const h = m.closest('header.site'), open = !h.classList.contains('open'); h.classList.toggle('open', open); m.setAttribute('aria-expanded', open); }
     });
 
+    // step-1b: links to other sites (DOI, PDF, Scholar, news sources, links inside posts) open in a new tab
+    document.querySelectorAll('a[href^="http"]').forEach(a => { if (a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; } });
+
     // step-2: dark mode toggle — an explicit choice is remembered; without one the page follows the system setting
     const tbs = [...document.querySelectorAll('.theme-btn')];
     const sync = () => tbs.forEach(b => b.setAttribute('aria-pressed', document.documentElement.dataset.theme === 'dark'));
