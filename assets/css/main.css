@@ -20,7 +20,7 @@ input::placeholder { color: var(--sepia); }
 a { color: var(--rust); text-decoration: none; }
 a:hover { color: var(--ink); }
 button { font: inherit; }
-p { text-align: justify; hyphens: auto; }  /* hyphenation keeps justified lines from opening wide gaps in narrow columns */
+p { text-align: justify; hyphens: none; -webkit-hyphens: none; word-break: normal; overflow-wrap: normal; }
 body { min-height: 100vh; color: var(--ink); font-family: var(--body); display: flex; flex-direction: column; }
 body > main { flex: 1; }
 .wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: clamp(32px, 5vw, 64px) var(--gutter) clamp(64px, 7vw, 96px); }
@@ -115,7 +115,7 @@ footer.site { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--g
 .scene-label.on .t { text-decoration: underline; }
 .land-card { position: absolute; z-index: 30; background: var(--paper-light); border: 1px solid var(--line); padding: 14px 16px 12px; opacity: 0; pointer-events: none; transition: opacity 160ms ease, transform 160ms ease; }
 .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.land-card h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(15.5px, 1.38cqw, 19px); line-height: 1.1; color: var(--ink); text-wrap: balance; hyphens: auto; overflow-wrap: anywhere; min-width: 0; }
+.land-card h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(15.5px, 1.38cqw, 19px); line-height: 1.1; color: var(--ink); text-wrap: balance; hyphens: none; -webkit-hyphens: none; overflow-wrap: anywhere; min-width: 0; }
 .land-card .close { flex: none; background: none; border: 0; padding: 0 2px; cursor: pointer; font-family: var(--ui); font-size: 21px; line-height: 1; color: var(--sepia); min-width: 28px; min-height: 28px; }
 .land-card .q { margin: 6px 0 0; font-style: italic; font-size: 12.5px; line-height: 1.35; color: var(--sepia); }
 .land-card .d { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -123,6 +123,12 @@ footer.site { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--g
 .card-foot .watch { background: none; border: 0; padding: 6px 0; cursor: pointer; font-family: var(--ui); font-size: 14px; color: var(--ink-soft); min-height: 32px; }
 .card-foot .watch:hover { color: var(--ink); }
 .card-foot .explore { padding: 6px 0; font-size: 15px; min-height: 32px; }
+.land-card.mini { padding: 6px 8px 4px 12px; max-width: calc(100% - 24px); }  /* touch: title, Explore, close only */
+.land-card.mini .q, .land-card.mini .d, .land-card.mini .watch { display: none !important; }
+.land-card.mini .card-head { align-items: center; }
+.land-card.mini h3 { font-size: 15px; }
+.land-card.mini .card-foot { margin-top: 0; padding-top: 0; border-top: 0; }
+.land-card.mini .explore { font-size: 14px; }
 
 .note { font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.03em; color: var(--sepia); }
 

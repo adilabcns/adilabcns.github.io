@@ -513,7 +513,7 @@ class Landscape {
       if (!(this.loc.b === id && this.loc.s === 1)) await this.travelD(tok, id);
       await this['sc_' + id](tok, this.anc(id));
     } catch (e) { if (e !== CANCEL) console.error(e); }
-    finally { if (tok === this.tok) { this.setState(s => ({ playing: null, pinned: s.pinned === id ? null : s.pinned, hover: s.hover === id ? null : s.hover })); } if (reduced && tok === this.tok) { this.k = 1; this.tween({ fo: 1 }, 220, 'io', null, true); } }
+    finally { if (tok === this.tok) { this.setState(s => ({ playing: null, pinned: s.pinned === id && this.ptr !== 'touch' ? null : s.pinned, hover: s.hover === id ? null : s.hover })); } if (reduced && tok === this.tok) { this.k = 1; this.tween({ fo: 1 }, 220, 'io', null, true); } }
   }
 
   // ---------- scene scripts ----------
@@ -668,10 +668,8 @@ class Landscape {
   hoverOn(id) { clearTimeout(this.ct); if (this.state.hover !== id) this.setState({ hover: id }); this.gazeTo(id); }
   hoverOff() { clearTimeout(this.ct); this.ct = setTimeout(() => { this.setState({ hover: null }); if (!this.tws.length) this.gazeTo(this.state.pinned && this.loc.b !== this.state.pinned ? this.state.pinned : null); }, 380); }
   clickT(id) {
-    const shown = this.state.hover || this.state.pinned;
     clearTimeout(this.ct);
-    if (this.ptr === 'touch' && shown !== id) { this.setState({ pinned: id, hover: null }); this.gazeTo(id); return; }
-    this.setState({ pinned: null, hover: null });
+    this.setState({ pinned: this.ptr === 'touch' ? id : null, hover: null });  // touch: play at once, keep a mini card up for the Explore link
     this.go(id);
   }
   closeCard() { clearTimeout(this.ct); if (this.state.pinned || this.state.hover) this.setState({ pinned: null, hover: null }); }
@@ -687,7 +685,7 @@ class Landscape {
   syncChrome() {
     // DC renderVals() home part (DC 1095–1123): label underline/aria and preview card position/content
     const st = this.state, L = this.lay();
-    const want = st.hover || st.pinned, shown = st.playing ? (want && want !== st.playing ? want : null) : want;
+    const want = st.hover || st.pinned, mini = this.ptr === 'touch', shown = st.playing && !mini ? (want && want !== st.playing ? want : null) : want;
     if (shown) this.lastShown = shown;
     this.labels.forEach(b => { const id = b.dataset.scene, tt = L.t[id], on = shown === id;
       const r = tt.lab[2] === 'r';  // right-anchored labels can't run off a narrow phone
@@ -698,7 +696,8 @@ class Landscape {
     c.inert = !shown || !ct || !ct.title;  // invisible card stays out of the tab order and screen-reader view
     if (!ct || !ct.title) { c.style.opacity = 0; c.style.pointerEvents = 'none'; return; }
     let pos;
-    if (this.layKey === 'v') pos = { position: 'fixed', left: '12px', right: 'auto', top: 'auto', bottom: '12px', width: 'calc(100% - 24px)' };
+    c.classList.toggle('mini', mini);
+    if (this.layKey === 'v') pos = { position: 'fixed', left: '12px', right: 'auto', top: 'auto', bottom: '12px', width: 'auto' };
     else { const [cx, cy, ax, ay] = L.t[this.lastShown].card, pc = v => v.toFixed(2) + '%';
       pos = { position: 'absolute', left: ax === 'l' ? pc(cx / L.w * 100) : 'auto', right: ax === 'r' ? pc((L.w - cx) / L.w * 100) : 'auto',
               top: ay === 't' ? pc((cy - L.y0) / L.h * 100) : 'auto', bottom: ay === 'b' ? pc((L.y0 + L.h - cy) / L.h * 100) : 'auto', width: 'clamp(240px, 25cqw, 380px)' }; }
