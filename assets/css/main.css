@@ -151,7 +151,7 @@ img.tech-fig { border: 1px solid var(--line); }
 .r-row h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(21.5px, 1.81vw, 26px); line-height: 1.1; }
 .r-row p { margin: 0; max-width: 640px; font-size: 17px; line-height: 1.55; color: var(--ink); }
 .r-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; margin-top: 4px; }
-.r-foot .go, .see-all { padding: 4px 0; font-size: 16px; }
+.r-foot .go { padding: 4px 0; font-size: 16px; }
 .go .arrow { display: inline-block; transition: transform 200ms; }
 .go:hover .arrow { transform: translateX(4px); }
 
@@ -172,6 +172,7 @@ img.tech-fig { border: 1px solid var(--line); }
 .ph-fig { margin-top: 18px; aspect-ratio: 16/9; background: repeating-linear-gradient(135deg, var(--stripe) 0 7px, var(--paper) 7px 14px); border: 1px dashed var(--warm-gray); display: flex; align-items: center; justify-content: center; font: 11px ui-monospace, Menlo, monospace; color: var(--sepia); }
 .f-text { margin: 14px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
 .f-item { margin-top: 28px; }
+.f-item + .f-item { margin-top: 64px; }  /* clear break between papers so one figure does not read as the next caption */
 .f-item .ph-fig { margin-top: 0; aspect-ratio: 4/3; }
 .f-item img { width: 100%; height: auto; display: block; background: #fff; }
 .f-link { display: inline-block; margin-top: 10px; font-size: 16px; }
@@ -182,7 +183,6 @@ img.tech-fig { border: 1px solid var(--line); }
 .p-by { font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
 .p-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 4px; }
 .p-links { display: flex; flex-wrap: wrap; gap: 4px 14px; overflow-wrap: anywhere; font-family: var(--ui); font-size: 14px; }
-.see-all { display: inline-block; margin-top: 12px; font-size: 15px; }
 .t-aside { flex: 0 1 300px; min-width: 240px; position: sticky; top: 32px; display: flex; flex-direction: column; gap: 40px; }
 .rel-people, .rel-projects { list-style: none; margin: 12px 0 0; padding: 0; }
 .rel-people li, .rel-projects li { padding: 10px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
@@ -304,7 +304,7 @@ a.nr:hover { color: var(--rust); }
 .land-hint .on-touch { display: none; }
 .land-hint.in-row { position: static; transform: none; margin-top: 10px; text-align: center; }
 /* scroll cue: tells visitors the welcome text is below the first screen; phones scroll through the scenes anyway */
-.scroll-cue { display: block; width: max-content; margin: 34px auto 0; padding: 6px 10px; font-family: var(--ui); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.scroll-cue { display: block; width: max-content; margin: 34px auto 0; padding: 6px 10px; font-family: var(--ui); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--ink-soft); }
 .scroll-cue span { display: inline-block; margin-left: 4px; animation: cue 1.8s ease-in-out infinite; }
 @keyframes cue { 50% { transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-cue span { animation: none; } }
