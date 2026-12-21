@@ -170,9 +170,9 @@ img.tech-fig { border: 1px solid var(--line); }
 .ask li { display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.5; }
 .ask li > span:first-child { color: var(--rust); }
 .ph-fig { margin-top: 18px; aspect-ratio: 16/9; background: repeating-linear-gradient(135deg, var(--stripe) 0 7px, var(--paper) 7px 14px); border: 1px dashed var(--warm-gray); display: flex; align-items: center; justify-content: center; font: 11px ui-monospace, Menlo, monospace; color: var(--sepia); }
-.f-text { margin: 14px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
+.f-text p { margin: 14px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
 .f-item { margin-top: 28px; }
-.f-item + .f-item { margin-top: 64px; }  /* clear break between papers so one figure does not read as the next caption */
+.f-item + .f-item { margin-top: 70px; }  /* clear break between papers so one figure does not read as the next caption */
 .f-item .ph-fig { margin-top: 0; aspect-ratio: 4/3; }
 .f-item img { width: 100%; height: auto; display: block; background: #fff; }
 .f-link { display: inline-block; margin-top: 10px; font-size: 16px; }
