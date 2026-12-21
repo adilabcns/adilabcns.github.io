@@ -205,7 +205,12 @@ img.tech-fig { border: 1px solid var(--line); }
 /* people (DC 210–254) */
 .people .title { font-size: clamp(38px, 3.61vw, 51.5px); line-height: 1.04; }
 .people { padding: clamp(48px, 6vw, 88px) clamp(20px, 6vw, 88px) clamp(72px, 8vw, 112px); }
-.p-group { margin-top: 72px; }
+.p-group { margin-top: 72px; scroll-margin-top: 24px; }
+.p-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.p-jump a { padding: 7px 16px; border: 1px solid var(--warm-gray); border-radius: 999px; font-family: var(--ui); font-size: 14px; color: var(--ink); text-decoration: none; }
+.p-jump a:hover { border-color: var(--rust); color: var(--rust); }
+html:has(.p-jump) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html:has(.p-jump) { scroll-behavior: auto; } }
 .p-group h2 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(24px, 2.06vw, 29px); line-height: 1.1; color: var(--ink); padding-bottom: 14px; border-bottom: 1px solid var(--warm-gray); }
 .p-list { display: flex; flex-direction: column; }
 .member { display: flex; align-items: flex-start; gap: 20px clamp(20px, 3vw, 40px); padding: 32px 0; border-bottom: 1px solid var(--line); }
