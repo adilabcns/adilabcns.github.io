@@ -217,6 +217,7 @@ img.tech-fig { border: 1px solid var(--line); }
 .m-links { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; margin-left: -10px; }
 .m-links a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; color: var(--ink); }
 .m-links a:hover { color: var(--rust); }
+.m-links a.li:hover { opacity: 0.8; }  /* brand colour stays put; dim instead of recolouring */
 .bio { margin: 0; padding: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
 .alumni { list-style: none; margin: 0; padding: 0; }
 .alumni li { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
