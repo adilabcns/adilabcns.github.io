@@ -309,7 +309,7 @@ a.nr:hover { color: var(--rust); }
 @keyframes cue { 50% { transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-cue span { animation: none; } }
 /* phones: portrait drawing (600×880) capped so drawing + hint + cue fit the first screen */
-@media (max-width: 759px) { .land { max-width: min(100%, calc((100svh - 230px) * 0.68)); } .scene-label { font-size: 11.5px; max-width: none; white-space: nowrap; } }
+@media (max-width: 759px) { .land { max-width: min(100%, max(352px, calc((100svh - 230px) * 0.68))); }  /* floor: below ~350px the two bottom-row labels collide; Safari toolbars leave ~660px of height on most iPhones */ .scene-label { font-size: 11.5px; max-width: none; white-space: nowrap; } }
 @media (max-width: 359px) { .scene-label { font-size: 10px; letter-spacing: 0.02em; padding: 4px 2px; } .welcome h1 { font-size: 27.5px; }
   .hd { gap: 8px; } .brand { gap: 8px; } .brand img { height: 24px; } .brand b { font-size: 14px; } .brand small { font-size: 8.5px; letter-spacing: 0.06em; } .menu-btn { padding: 8px 10px; } }
 @media (hover: none) { .land-hint .on-mouse { display: none; } .land-hint .on-touch { display: inline; } }
