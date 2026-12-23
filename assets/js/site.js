@@ -1,4 +1,4 @@
-// Phone menu, dark mode toggle, publication search, gallery viewer.
+// Phone menu, dark mode toggle, publication search, gallery viewer, featured news carousel.
 (function () {
     // step-1: phone menu
     document.addEventListener('click', e => {
@@ -47,7 +47,6 @@
             if (e.target.closest('.clear-q, .reset-all')) { pq.value = ''; run(); pq.focus(); }
         });
         run();
-        if (location.hash === '#q') pq.focus();
     }
 
     // step-4: gallery — photo viewer (prev/next through all photos, Esc closes, focus returns)
@@ -74,5 +73,21 @@
             if (lb.hidden) return;
             if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
         });
+    }
+
+    // step-5: news — featured carousel, 20 s per story; no autoplay for readers who ask for reduced motion
+    const slides = [...document.querySelectorAll('.feat-slides .feat')];
+    if (slides.length > 1) {
+        const nav = document.querySelector('.feat-nav'), auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let at = 0, timer = null;
+        const go = d => {
+            at = (at + d + slides.length) % slides.length;
+            slides.forEach((s, i) => s.classList.toggle('on', i === at));
+            nav.querySelector('.feat-pos').textContent = `${at + 1} / ${slides.length}`;
+            clearInterval(timer); if (auto) timer = setInterval(() => go(1), 20000);  // a click restarts the 20 s
+        };
+        nav.querySelector('.feat-prev').addEventListener('click', () => go(-1));
+        nav.querySelector('.feat-next').addEventListener('click', () => go(1));
+        nav.hidden = false; go(0);
     }
 })();
