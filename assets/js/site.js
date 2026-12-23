@@ -1,4 +1,4 @@
-// Phone menu, dark mode toggle, publication search, gallery viewer, featured news carousel.
+// Phone menu, dark mode toggle, publication search, gallery viewer, featured news carousel, people section tags.
 (function () {
     // step-1: phone menu
     document.addEventListener('click', e => {
@@ -92,5 +92,16 @@
         nav.querySelector('.feat-prev').addEventListener('click', () => go(-1));
         nav.querySelector('.feat-next').addEventListener('click', () => go(1));
         nav.hidden = false; go(0);
+    }
+
+    // step-6: people — the pinned tag for the section being read is highlighted
+    const alumni = document.getElementById('alumni'), tags = [...document.querySelectorAll('.p-jump a')];
+    if (alumni && tags.length) {
+        const mark = () => {
+            const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;  // a short alumni list can't scroll up to the top
+            const inAlumni = atEnd || alumni.getBoundingClientRect().top < innerHeight / 2;
+            tags.forEach(a => { const on = (a.hash === '#alumni') === inAlumni; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        };
+        addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
     }
 })();
