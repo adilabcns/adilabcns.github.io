@@ -78,13 +78,16 @@
     // step-5: news — featured carousel, 20 s per story; no autoplay for readers who ask for reduced motion
     const slides = [...document.querySelectorAll('.feat-slides .feat')];
     if (slides.length > 1) {
-        const nav = document.querySelector('.feat-nav'), auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const nav = document.querySelector('.feat-nav'), bar = nav.querySelector('.feat-bar i'), auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
         let at = 0, timer = null;
         const go = d => {
             at = (at + d + slides.length) % slides.length;
             slides.forEach((s, i) => s.classList.toggle('on', i === at));
             nav.querySelector('.feat-pos').textContent = `${at + 1} / ${slides.length}`;
-            clearInterval(timer); if (auto) timer = setInterval(() => go(1), 20000);  // a click restarts the 20 s
+            if (!auto) return;
+            timer?.cancel();  // a click restarts the 20 s
+            timer = bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 20000);
+            timer.onfinish = () => go(1);  // the bar is the clock, so it can't disagree with the slide change
         };
         nav.querySelector('.feat-prev').addEventListener('click', () => go(-1));
         nav.querySelector('.feat-next').addEventListener('click', () => go(1));
