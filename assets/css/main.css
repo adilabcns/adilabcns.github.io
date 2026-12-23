@@ -185,6 +185,7 @@ img.tech-fig { border: 1px solid var(--line); }
 .p-title { font-weight: 500; font-size: clamp(16px, 1.32vw, 18px); line-height: 1.4; color: var(--ink); }
 .p-title:hover { color: var(--rust); }
 .p-by { font-size: 15px; line-height: 1.45; color: var(--ink-soft); }
+.p-by b { font-weight: 600; color: var(--ink); }
 .p-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 4px; }
 .p-links { display: flex; flex-wrap: wrap; gap: 4px 14px; overflow-wrap: anywhere; font-family: var(--ui); font-size: 14px; }
 .t-aside { flex: 0 1 300px; min-width: 240px; position: sticky; top: 32px; display: flex; flex-direction: column; gap: 40px; }
