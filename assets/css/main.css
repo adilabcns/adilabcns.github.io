@@ -296,10 +296,14 @@ a.nr:hover { color: var(--rust); }
 /* gallery (DC 322–352) */
 .gallery, .contact { padding: clamp(48px, 6vw, 88px) clamp(20px, 6vw, 88px) clamp(72px, 8vw, 112px); }
 .gallery .title, .contact .title { font-size: clamp(38px, 3.61vw, 51.5px); line-height: 1.04; }
-.g-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 40px 28px; }
+.g-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 48px 32px; }
 .shot { display: flex; flex-direction: column; gap: 12px; background: none; border: 0; padding: 0; cursor: zoom-in; text-align: left; color: var(--ink); font: inherit; }
 .shot:focus-visible { outline-offset: 4px; }
-.g-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: flex; }
+/* same landscape frame for every photo, whole photo inside; a blurred copy of it fills what is left */
+.g-frame { position: relative; display: block; width: 100%; aspect-ratio: 3/2; overflow: hidden; }
+.g-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.g-frame .g-fill { object-fit: cover; filter: blur(24px) brightness(0.8); transform: scale(1.15); }
+.g-img.ph-box { width: 100%; aspect-ratio: 3/2; display: flex; }
 .g-t { display: flex; flex-direction: column; gap: 4px; }
 .g-t .cap { font-size: 15.5px; line-height: 1.4; }
 .g-t .meta { font-family: var(--ui); font-size: 13px; color: var(--ink-soft); }
