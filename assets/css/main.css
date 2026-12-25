@@ -73,7 +73,8 @@ footer.site { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--g
 .ft-addr { color: var(--ink-soft); margin-top: 4px; }
 .ft-links { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .ft-logos { margin-left: auto; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-.ft-logo { display: flex; align-items: center; gap: 10px; }
+.ft-logo { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+a.ft-logo:hover { color: var(--rust); }
 .ft-logo img { mix-blend-mode: multiply; }
 [data-theme=dark] .ft-logo img { mix-blend-mode: normal; background: #fff; padding: 4px; border-radius: 4px; }
 [data-theme=dark] .land-svg svg { filter: invert(0.9) hue-rotate(180deg); }
