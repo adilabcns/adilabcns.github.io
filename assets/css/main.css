@@ -72,7 +72,7 @@ footer.site { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--g
 .ft-lab { font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .ft-addr { color: var(--ink-soft); margin-top: 4px; }
 .ft-links { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.ft-credit { margin-left: auto; font-size: 12px; color: var(--ink-soft); }
+.ft-credit { flex-basis: 100%; text-align: center; font-size: 12px; color: var(--ink-soft); }
 .ft-logos { margin-left: auto; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
 .ft-logo { display: flex; align-items: center; gap: 10px; color: var(--ink); }
 a.ft-logo:hover { color: var(--rust); }
@@ -86,7 +86,7 @@ a.ft-logo:hover { color: var(--rust); }
 .ft-cns b { display: block; font-family: var(--display); font-weight: 600; font-size: 19px; }
 .ft-cns span { display: block; font-size: 12px; color: var(--ink-soft); }
 .ft-sep { width: 1px; height: 56px; background: var(--warm-gray); }
-@media (max-width: 760px) { .ft-col { padding-left: 0; border-left: 0; min-width: 0; } .ft-credit, .ft-logos { margin-left: 0; } }
+@media (max-width: 760px) { .ft-col { padding-left: 0; border-left: 0; min-width: 0; } .ft-logos { margin-left: 0; } }
 
 /* home welcome (DC 94–106) */
 .welcome { box-sizing: border-box; min-height: 100svh; max-width: 900px; margin: 0 auto; padding: clamp(110px, 11vw, 150px) clamp(20px, 4vw, 40px) clamp(64px, 7vw, 96px); text-align: center; }  /* a full screen tall so the scroll cue can bring the heading to the top */
@@ -313,13 +313,13 @@ a.nr:hover { color: var(--rust); }
 .lb-box { width: min(1080px, 100%); max-height: 100%; background: var(--paper); padding: clamp(12px, 2vw, 24px); display: flex; flex-direction: column; gap: 16px; }
 .lb-img { width: 100%; aspect-ratio: 4/3; max-height: 70vh; }
 .lb-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.lb-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
-.lb-t { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 300px; }
-.lb-cap { font-size: 17px; line-height: 1.4; }
+.lb-foot { display: grid; grid-template-columns: minmax(184px, 1fr) minmax(0, auto) minmax(184px, 1fr); align-items: center; gap: 12px 24px; }  /* equal sides (184px fits the buttons) keep the caption centred */
+.lb-cap { font-size: 17px; line-height: 1.4; text-align: center; }
 .lb-pos { font-family: var(--ui); font-size: 14px; color: var(--ink-soft); }
-.lb-btns { display: flex; gap: 8px; }
+.lb-btns { display: flex; gap: 8px; justify-self: end; }
 .lb-btns button { min-width: 44px; min-height: 44px; background: none; border: 1px solid var(--warm-gray); cursor: pointer; font-size: 17px; color: var(--ink); }
 .lb-btns .lb-close { padding: 0 16px; background: var(--ink); border: 0; font-family: var(--ui); font-size: 15px; color: var(--paper); }
+@media (max-width: 700px) { .lb-foot { grid-template-columns: 1fr auto; } .lb-cap { grid-column: 1 / -1; order: -1; } }
 
 /* contact (DC 354–371) */
 .c-body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 72px; margin-top: 56px; }

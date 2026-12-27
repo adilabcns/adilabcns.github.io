@@ -58,8 +58,8 @@
             const s = list[at];
             lb.querySelector('.lb-img').innerHTML = s.dataset.src ? '<img alt="">' : '<span class="ph-box">photo</span>';
             if (s.dataset.src) { const im = lb.querySelector('.lb-img img'); im.src = s.dataset.src; im.alt = s.dataset.cap; }
-            lb.querySelector('.lb-cap').textContent = s.dataset.cap;
-            lb.querySelector('.lb-pos').textContent = `${s.dataset.meta ? s.dataset.meta + ' · ' : ''}${at + 1} / ${list.length}`;
+            lb.querySelector('.lb-cap').textContent = [s.dataset.cap, s.dataset.meta].filter(Boolean).join(' · ');
+            lb.querySelector('.lb-pos').textContent = `${at + 1} / ${list.length}`;
         };
         const close = () => { lb.hidden = true; if (opener) opener.focus(); };
         shots.forEach(s => s.addEventListener('click', () => { at = list.indexOf(s); opener = s; show(); lb.hidden = false; lb.querySelector('.lb-close').focus(); }));
